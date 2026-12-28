@@ -1,7 +1,6 @@
 # UnDOS cross-toolchain
 
-This project builds the `i686-elf` cross-compiler image and contains a shared
-CI action for UnDOS components.
+This project builds the `i686-elf` cross-compiler image.
 
 Build the image from this directory:
 
@@ -11,7 +10,7 @@ docker build -t gcc-standalone:i686-elf .
 
 The image includes GCC, binutils, CMake, NASM, and tools used by the UnDOS
 build. The Docker build downloads upstream sources and can take a long time.
-Component builds currently expect this directory next to their source trees.
+Component CI workflows can use the published image without this checkout.
 
 The GitHub Actions workflow publishes `ghcr.io/undos-project/toolchain`.
 Pushes to the default branch publish the branch tag and `latest`. Tag pushes
