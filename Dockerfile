@@ -1,4 +1,4 @@
-FROM alpine AS build
+FROM alpine:3.25 AS build
 
 RUN apk --no-cache add curl curl-dev bison flex build-base gcc g++ linux-headers \
     musl-dev make autoconf automake nasm tar gmp-dev mpc1-dev mpfr-dev zlib-dev && \
@@ -78,14 +78,14 @@ RUN rm -rf /src && \
 # Sanity check
 RUN $TARGET-gcc --version
 
-FROM alpine
+FROM alpine:3.25
 
 #############################
 ## Final setup
 #############################
 WORKDIR /code
 
-RUN apk --no-cache add curl build-base make nasm ninja-build cmake grub xorriso python3 py3-pip && \
+RUN apk --no-cache add curl build-base make nasm ninja-build cmake grub grub-bios xorriso python3 py3-pip && \
     rm -rf /var/cache/apk/* 
 
 ENV PATH="/usr/local/cross/bin:/usr/local/bin:${PATH}"
